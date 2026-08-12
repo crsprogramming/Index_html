@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NexGenTrade • Next‑Gen Trading Platform</title>
+  <!-- Font Awesome 6 for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #f8fbff;
+      color: #0b1e33;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0a2c4e;
+    }
+
+    .logo i {
+      color: #00c2a8;
+      font-size: 2.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #00c2a8;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00c2a8, #007f73);
+      color: white;
+      box-shadow: 0 8px 18px rgba(0, 194, 168, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 194, 168, 0.45);
+    }
+
+    .btn-outline {
+      border: 2px solid #00c2a8;
+      color: #00c2a8;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: #00c2a8;
+      color: white;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 60px 0 80px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      color: #0a2540;
+    }
+
+    .hero-content h1 span {
+      background: linear-gradient(to right, #00c2a8, #0ea5e9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #334155;
+      margin-bottom: 32px;
+      max-width: 90%;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a2540;
+    }
+
+    .stat-item p {
+      color: #475569;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      transition: transform 0.3s;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Ticker tape */
+    .ticker-wrap {
+      background: #0a2540;
+      color: white;
+      padding: 16px 0;
+      overflow: hidden;
+      margin: 20px 0 40px;
+    }
+
+    .ticker {
+      display: flex;
+      gap: 80px;
+      animation: scroll 25s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .ticker-item .up {
+      color: #00c2a8;
+    }
+    .ticker-item .down {
+      color: #f87171;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section titles */
+    .section-title {
+      text-align: center;
+      margin: 70px 0 40px;
+    }
+
+    .section-title h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #0a2540;
+    }
+
+    .section-title p {
+      color: #475569;
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin: 12px auto 0;
+    }
+
+    /* Features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.05);
+      transition: all 0.25s;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 45px rgba(0,194,168,0.12);
+    }
+
+    .feature-icon {
+      font-size: 2.8rem;
+      color: #00c2a8;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    /* How it works */
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin: 50px 0 70px;
+    }
+
+    .step {
+      flex: 1;
+      min-width: 220px;
+      background: white;
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.04);
+      position: relative;
+    }
+
+    .step-number {
+      background: #00c2a8;
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      margin: 0 auto 16px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 40px 0 60px;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    }
+
+    .testimonial-card .stars {
+      color: #fbbf24;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      color: #334155;
+      margin-bottom: 20px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-info img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .user-name {
+      font-weight: 700;
+    }
+    .user-role {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    /* Trust badges */
+    .trust-section {
+      background: #f0f9ff;
+      border-radius: 36px;
+      padding: 50px 40px;
+      margin: 60px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 30px;
+    }
+
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .badge-item i {
+      font-size: 2.4rem;
+      color: #00c2a8;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(105deg, #0a2540 0%, #123b5e 100%);
+      border-radius: 40px;
+      padding: 70px 50px;
+      text-align: center;
+      color: white;
+      margin: 60px 0 80px;
+    }
+
+    .cta h2 {
+      font-size: 2.6rem;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 40px 0;
+      border-top: 1px solid #e2e8f0;
+      color: #475569;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #334155;
+    }
+
+    .footer-links a:hover {
+      color: #00c2a8;
+    }
+
+    .disclaimer {
+      background: #f1f5f9;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #475569;
+      border-radius: 16px;
+      margin: 20px 0 40px;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content p {
+        max-width: 100%;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <nav>
+      <div class="logo">
+        <i class="fas fa-chart-line"></i> NexGenTrade
+      </div>
+      <div class="nav-links">
+        <a href="#">Markets</a>
+        <a href="#">Platform</a>
+        <a href="#">Education</a>
+        <a href="#">About</a>
+        <a href="#" class="btn btn-outline">Log In</a>
+        <a href="#" class="btn btn-primary"><i class="fas fa-user-plus"></i> Start Trading</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Trade with <span>Clarity & Confidence</span></h1>
+        <p>Zero hidden fees, institutional-grade tools, and a platform designed for transparency. Join 2M+ traders who trust NexGenTrade.</p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="#" class="btn btn-primary"><i class="fas fa-rocket"></i> Open Free Account</a>
+          <a href="#" class="btn btn-outline"><i class="fas fa-play"></i> Watch Demo</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>$850B+</h3>
+            <p>Monthly Volume</p>
+          </div>
+          <div class="stat-item">
+            <h3>99.97%</h3>
+            <p>Uptime</p>
+          </div>
+          <div class="stat-item">
+            <h3>4.9/5</h3>
+            <p>Trustpilot Rating</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- High-quality trading dashboard image from Unsplash -->
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&auto=format&fit=crop" alt="Modern trading dashboard" />
+      </div>
+    </section>
+
+    <!-- Live ticker -->
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <div class="ticker-item"><strong>EUR/USD</strong> 1.0873 <span class="up">▲ 0.21%</span></div>
+        <div class="ticker-item"><strong>BTC/USD</strong> 62,450 <span class="up">▲ 2.4%</span></div>
+        <div class="ticker-item"><strong>Gold</strong> 2,332 <span class="down">▼ 0.5%</span></div>
+        <div class="ticker-item"><strong>S&P 500</strong> 5,320 <span class="up">▲ 0.7%</span></div>
+        <div class="ticker-item"><strong>ETH/USD</strong> 3,120 <span class="up">▲ 1.8%</span></div>
+        <div class="ticker-item"><strong>GBP/JPY</strong> 196.42 <span class="down">▼ 0.3%</span></div>
+        <!-- Duplicate for seamless scroll -->
+        <div class="ticker-item"><strong>EUR/USD</strong> 1.0873 <span class="up">▲ 0.21%</span></div>
+        <div class="ticker-item"><strong>BTC/USD</strong> 62,450 <span class="up">▲ 2.4%</span></div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="section-title">
+      <h2>Why traders choose us</h2>
+      <p>Built for reliability, speed, and the security your investments deserve.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Regulated & Insured</h3>
+        <p>Licensed by top-tier authorities. Client funds segregated with major banks, insured up to $500,000.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Ultra‑Fast Execution</h3>
+        <p>Average order execution in 0.02s. No requotes, no slippage on 99.8% of trades.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+        <h3>Advanced Analytics</h3>
+        <p>Professional charts, AI signals, and risk management tools – all included, no extra cost.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+        <h3>Transparent Fees</h3>
+        <p>Zero commissions, tight spreads from 0.0 pips. See all costs upfront before you trade.</p>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="section-title">
+      <h2>Start in 3 simple steps</h2>
+      <p>No complex paperwork. Get verified and trade in minutes.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Register</h3>
+        <p>Create your free account with email or Google. Takes under 2 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Verify</h3>
+        <p>Secure identity check – we accept 3,000+ document types globally.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Trade</h3>
+        <p>Fund with $100+ and access 2,000+ markets with professional tools.</p>
+      </div>
+    </div>
+
+    <!-- Trust badges -->
+    <div class="trust-section">
+      <div class="badge-item"><i class="fas fa-lock"></i> 256‑bit SSL Encryption</div>
+      <div class="badge-item"><i class="fas fa-university"></i> Regulated (FCA, ASIC)</div>
+      <div class="badge-item"><i class="fas fa-user-shield"></i> Negative Balance Protection</div>
+      <div class="badge-item"><i class="fas fa-award"></i> Best Platform 2025</div>
+    </div>
+
+    <!-- Testimonials with real people images -->
+    <div class="section-title">
+      <h2>What our traders say</h2>
+      <p>Trusted by over 2 million clients worldwide.</p>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="testimonial-text">"Finally a platform that doesn’t hide fees. The transparency and instant withdrawals won me over."</p>
+        <div class="user-info">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Alex">
+          <div><div class="user-name">Alex R.</div><div class="user-role">Professional Trader</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="testimonial-text">"I switched from my old broker and never looked back. The analytics tools are next level."</p>
+        <div class="user-info">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Maria">
+          <div><div class="user-name">Maria K.</div><div class="user-role">Day Trader</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="testimonial-text">"Customer support replied in 2 minutes and helped me set up my first trade. Incredible service."</p>
+        <div class="user-info">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="James">
+          <div><div class="user-name">James L.</div><div class="user-role">Beginner Investor</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+      <h2>Ready to experience the NexGen difference?</h2>
+      <p>Join millions who trade with confidence. No hidden risks, full transparency.</p>
+      <a href="#" class="btn btn-primary" style="background:white; color:#0a2540; margin-right:12px;"><i class="fas fa-user-plus"></i> Create Free Account</a>
+      <a href="#" class="btn btn-outline" style="border-color:white; color:white;">Talk to Advisor</a>
+    </div>
+
+    <!-- Disclaimer (trust building) -->
+    <div class="disclaimer">
+      <strong>⚠️ Risk Warning:</strong> Trading involves substantial risk of loss and is not suitable for every investor. 
+      NexGenTrade is a regulated broker. This demo site is for illustrative purposes only and does not represent a real financial service. 
+      Always understand the risks before trading. Past performance does not guarantee future results.
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div>© 2025 NexGenTrade Demo. All rights reserved. (Design demo only)</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Risk Disclosure</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
